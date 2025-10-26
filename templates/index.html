@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Carousel -->
+<div id="heroCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1563460716037-460a3ad24ba9?w=500&auto=format&fit=crop&q=60" class="d-block w-100" alt="Happy Pets">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Welcome to Pet Shop Services</h2>
+        <p>Find your perfect companion and give them the care they deserve!</p>
+       <a href="{{ url_for('pets_page') }}" class="btn btn-primary">Explore Pets</a>
+
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=500&auto=format&fit=crop&q=60" class="d-block w-100" alt="Professional Services">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Top-Notch Services</h2>
+        <p>Grooming, Vaccination, and more to keep your pets healthy.</p>
+        <a href="{{ url_for('services_page') }}" class="btn btn-primary">View Services</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1757159623173-a273003eb70c?w=500&auto=format&fit=crop&q=60" class="d-block w-100" alt="Quality Products">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Best Products for Your Pet</h2>
+        <p>Shop toys, food, and accessories that your pet will love.</p>
+        <a href="{{ url_for('products_page') }}" class="btn btn-primary">Shop Now</a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- Featured Pets Section -->
+<div class="container mb-5">
+    <h2 class="mb-4 text-center">Featured Pets</h2>
+    <div class="row">
+        {% for pet in pets[:3] %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ pet.image_url or 'https://via.placeholder.com/300x200' }}" class="card-img-top" alt="{{ pet.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ pet.name }}</h5>
+                    <p class="card-text">
+                        Type: {{ pet.pet_type }}<br>
+                        Age: {{ pet.age }} years<br>
+                        Price: ${{ pet.price }}
+                    </p>
+                </div>
+                <div class="card-footer">
+                    {% if session.get('user_id') %}
+                        {% if not pet.is_sold %}
+                            <form action="{{ url_for('book_item', item_type='pet', item_id=pet.id) }}" method="POST">
+                                <button class="btn btn-success w-100">Buy Now</button>
+                            </form>
+                        {% else %}
+                            <button class="btn btn-secondary w-100" disabled>Sold</button>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('login_page') }}" class="btn btn-primary w-100">Login to Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <p class="text-center">No pets available right now. Check back later!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Services Carousel -->
+{% if services %}
+<div class="container mb-5">
+    <h2 class="mb-4 text-center">Our Services</h2>
+    <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            {% for service in services %}
+            <div class="carousel-item {% if loop.index == 1 %}active{% endif %}">
+                <div class="card text-center shadow-sm p-4">
+                    <h5 class="card-title">{{ service.name }}</h5>
+                    <p class="card-text">{{ service.description }}</p>
+                    <p class="fw-bold">Price: ${{ service.price }}</p>
+                    <a href="{{ url_for('book_item', item_type='service', item_id=service.id) }}" class="btn btn-primary">Book Service</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#servicesCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#servicesCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

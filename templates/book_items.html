@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book {{ item_type|capitalize }} - Pet Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body">
+          <h4 class="card-title mb-4">Book {{ item_type|capitalize }}</h4>
+          <p><strong>Name:</strong> {{ item.name }}</p>
+          {% if item_type == 'pet' %}
+          <p><strong>Type:</strong> {{ item.pet_type }}</p>
+          <p><strong>Age:</strong> {{ item.age }}</p>
+          {% elif item_type == 'service' %}
+          <p><strong>Description:</strong> {{ item.description }}</p>
+          {% elif item_type == 'product' %}
+          <p><strong>Category:</strong> {{ item.category }}</p>
+          <p><strong>Stock:</strong> {{ item.stock }}</p>
+          {% endif %}
+          <p><strong>Price:</strong> ₹{{ item.price }}</p>
+          <form method="POST">
+            <button type="submit" class="btn btn-success w-100">Confirm Booking</button>
+          </form>
+          <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

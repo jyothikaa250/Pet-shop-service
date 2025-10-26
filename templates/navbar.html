@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="py-5 text-center bg-light">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Available Pets</h2>
+    <p class="mb-5">Find your perfect companion today!</p>
+
+    <div class="row g-4">
+      {% for pet in pets[:6] %}  <!-- Show only first 6 pets -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 hover-scale">
+          <img src="{{ pet.image_url or 'https://via.placeholder.com/400x250.png?text=' + pet.name | replace(' ', '+') }}" class="card-img-top rounded" alt="{{ pet.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ pet.name }}</h5>
+            <p>Type: {{ pet.pet_type }}</p>
+            <p>Age: {{ pet.age }} years</p>
+            <p class="fw-bold">Price: ₹{{ pet.price }}</p>
+            <a href="{{ url_for('book_item', item_type='pet', item_id=pet.id) }}" class="btn btn-success w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.hover-scale:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+</style>
+
+{% endblock %}

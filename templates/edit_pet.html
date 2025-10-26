@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Pet: {{ pet.name }}</h2>
+<form method="POST">
+    <label>Name:</label><br>
+    <input type="text" name="name" value="{{ pet.name }}" required><br><br>
+
+    <label>Type:</label><br>
+    <input type="text" name="pet_type" value="{{ pet.pet_type }}" required><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" name="age" value="{{ pet.age }}" required><br><br>
+
+    <label>Price:</label><br>
+    <input type="number" step="0.01" name="price" value="{{ pet.price }}" required><br><br>
+
+    <label>Image URL:</label><br>
+    <input type="text" name="image_url" value="{{ pet.image_url }}"><br><br>
+
+    <button type="submit">Update Pet</button>
+</form>
+<a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Pet Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    td .btn { margin-bottom: 2px; }
+    table tbody tr td { vertical-align: middle; }
+    .summary-card { min-height: 100px; }
+    .filter-input { max-width: 300px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('home') }}">Pet Shop Admin</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- Summary Cards -->
+  <div class="row text-white">
+    <div class="col-md-2 mb-2">
+      <div class="card bg-primary summary-card text-center">
+        <div class="card-body">
+          <h5>Total Pets</h5>
+          <h3>{{ pets|length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 mb-2">
+      <div class="card bg-success summary-card text-center">
+        <div class="card-body">
+          <h5>Total Services</h5>
+          <h3>{{ services|length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 mb-2">
+      <div class="card bg-warning summary-card text-center">
+        <div class="card-body">
+          <h5>Total Products</h5>
+          <h3>{{ products|length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 mb-2">
+      <div class="card bg-danger summary-card text-center">
+        <div class="card-body">
+          <h5>Total Bookings</h5>
+          <h3>{{ bookings|length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 mb-2">
+      <div class="card bg-secondary summary-card text-center">
+        <div class="card-body">
+          <h5>Pending Payments</h5>
+          <h3>{{ bookings|selectattr('payment_status','equalto','Pending')|list|length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 mb-2">
+      <div class="card bg-info summary-card text-center">
+        <div class="card-body">
+          <h5>Feedbacks</h5>
+          <h3>{{ feedbacks|length }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pets Management -->
+  <h5 class="mt-4">Pets Management</h5>
+  <a href="{{ url_for('add_pet') }}" class="btn btn-success btn-sm mb-2">Add New Pet</a>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th><th>Name</th><th>Type</th><th>Age</th><th>Price</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if pets %}
+        {% for pet in pets %}
+        <tr>
+          <td>{{ pet.id }}</td>
+          <td>{{ pet.name }}</td>
+          <td>{{ pet.pet_type }}</td>
+          <td>{{ pet.age }}</td>
+          <td>₹{{ pet.price }}</td>
+          <td>
+            <a href="{{ url_for('edit_pet', id=pet.id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('delete_pet', id=pet.id) }}" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6" class="text-center">No pets found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- Services Management -->
+  <h5 class="mt-4">Services Management</h5>
+  <a href="{{ url_for('services_page') }}" class="btn btn-success btn-sm mb-2">Add / Manage Services</a>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if services %}
+        {% for service in services %}
+        <tr>
+          <td>{{ service.id }}</td>
+          <td>{{ service.name }}</td>
+          <td>{{ service.description }}</td>
+          <td>₹{{ service.price }}</td>
+          <td>
+            <a href="{{ url_for('edit_service', id=service.id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('delete_service', id=service.id) }}" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="5" class="text-center">No services found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- Products Management -->
+  <h5 class="mt-4">Products Management</h5>
+  <a href="{{ url_for('add_product') }}" class="btn btn-success btn-sm mb-2">Add New Product</a>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if products %}
+        {% for product in products %}
+        <tr>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>₹{{ product.price }}</td>
+          <td>{% if product.stock < 10 %}<span class="text-danger">{{ product.stock }}</span>{% else %}{{ product.stock }}{% endif %}</td>
+          <td>
+            <a href="{{ url_for('edit_product', id=product.id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('delete_product', id=product.id) }}" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6" class="text-center">No products found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- User Feedback -->
+  <h5 class="mt-4">User Feedback</h5>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr><th>ID</th><th>User</th><th>Message</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {% if feedbacks %}
+        {% for fb in feedbacks %}
+        <tr>
+          <td>{{ fb.id }}</td>
+          <td>{{ fb.user.username }}</td>
+          <td>{{ fb.message }}</td>
+          <td>{{ fb.created_at.strftime("%d-%m-%Y") }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="4" class="text-center">No feedback found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- Booking Management -->
+  <h5 class="mt-4">Booking Management</h5>
+  <input type="text" id="bookingSearch" class="form-control filter-input" placeholder="Search by user or item...">
+  <table class="table table-bordered table-hover" id="bookingTable">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th><th>User</th><th>Item Type</th><th>Item Name</th><th>Booking Date</th><th>Payment Status</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if bookings %}
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.id }}</td>
+          <td>{{ booking.user.username }}</td>
+          <td>{% if booking.pet %}Pet{% elif booking.service %}Service{% elif booking.product %}Product{% else %}-{% endif %}</td>
+          <td>{% if booking.pet %}{{ booking.pet.name }}{% elif booking.service %}{{ booking.service.name }}{% elif booking.product %}{{ booking.product.name }}{% else %}-{% endif %}</td>
+          <td>{{ booking.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+          <td class="payment-status">
+            {% if booking.billing.payment_status == "Paid" %}
+              <span class="badge bg-success">Paid</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if booking.billing.payment_status != "Paid" %}
+              <button class="btn btn-success btn-sm mark-paid-btn" data-booking-id="{{ booking.id }}">Mark as Paid</button>
+            {% else %}
+              <button class="btn btn-secondary btn-sm" disabled>Paid</button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="7" class="text-center">No bookings found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  // AJAX mark as paid
+  const buttons = document.querySelectorAll('.mark-paid-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const bookingId = this.getAttribute('data-booking-id');
+      fetch(`/admin/mark_paid/${bookingId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+      })
+      .then(response => response.json())
+      .then(data => {
+        if(data.success){
+          const row = btn.closest('tr');
+          row.querySelector('.payment-status').innerHTML = '<span class="badge bg-success">Paid</span>';
+          btn.classList.remove('btn-success');
+          btn.classList.add('btn-secondary');
+          btn.disabled = true;
+        } else {
+          alert("Failed to mark as paid!");
+        }
+      })
+      .catch(err => { console.error(err); alert("Error!"); });
+    });
+  });
+
+  // Booking search filter
+  const searchInput = document.getElementById('bookingSearch');
+  searchInput.addEventListener('keyup', function() {
+    const filter = searchInput.value.toLowerCase();
+    const rows = document.querySelectorAll('#bookingTable tbody tr');
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+
+});
+</script>
+</body>
+</html>

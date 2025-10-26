@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center text-white" style="position: relative; height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+  <!-- Background Image -->
+  <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=1500&q=80" 
+       style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; z-index: -2;">
+  <!-- Overlay -->
+  <div style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(180,150,189,0.4); z-index: -1;"></div>
+  
+  <div class="text-center p-5 rounded-3">
+    <h1 class="display-4 fw-bold">🐾 Connecting Pets to Pet Lovers 🐾</h1>
+    <p class="lead mb-4">Find trusted pet services, products, and companions near you!</p>
+    
+    <!-- Search Bar -->
+    <form action="/search" method="GET" class="d-flex justify-content-center">
+      <input type="text" name="query" class="form-control w-50 rounded-start-pill" placeholder="Search grooming, food, toys...">
+      <button type="submit" class="btn btn-warning rounded-end-pill px-4">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Our Services</h2>
+    <div class="row g-4">
+      {% for service in services[:3] %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 hover-scale">
+          <img src="{{ service.image_url or 'https://via.placeholder.com/400x250' }}" class="card-img-top rounded" alt="{{ service.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ service.name }}</h5>
+            <p class="card-text">{{ service.description }}</p>
+            <p class="fw-bold">Price: ₹{{ service.price }}</p>
+            <a href="{{ url_for('book_item', item_type='service', item_id=service.id) }}" class="btn btn-success w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PETS SECTION -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold mb-4 text-center">Our Pets</h2>
+    <div class="row g-4">
+      {% for pet in pets[:3] %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 hover-scale">
+          <img src="{{ pet.image_url or 'https://via.placeholder.com/400x250' }}" class="card-img-top rounded" alt="{{ pet.name }}">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ pet.name }}</h5>
+            <p>Type: {{ pet.pet_type }}</p>
+            <p>Age: {{ pet.age }} years</p>
+            <p class="fw-bold">Price: ₹{{ pet.price }}</p>
+            <a href="{{ url_for('book_item', item_type='pet', item_id=pet.id) }}" class="btn btn-success w-100">Adopt/Buy</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Featured Products</h2>
+    <div class="row g-4">
+      {% for product in products[:3] %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 hover-scale">
+          <img src="{{ product.image_url or 'https://via.placeholder.com/400x250' }}" class="card-img-top rounded" alt="{{ product.name }}">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p>Category: {{ product.category }}</p>
+            <p class="fw-bold">Price: ₹{{ product.price }}</p>
+            <a href="{{ url_for('book_item', item_type='product', item_id=product.id) }}" class="btn btn-success w-100">Buy Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK SECTION -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold mb-4 text-center">Submit Feedback</h2>
+    {% if session.get('user_id') %}
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form method="POST" action="{{ url_for('feedback_page') }}">
+          <div class="mb-3">
+            <textarea class="form-control rounded" name="message" rows="4" placeholder="Your feedback" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-bold">Submit</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+      <p class="text-center">Please <a href="{{ url_for('login_page') }}">login</a> to submit feedback.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3">
+  <p>&copy; {{ datetime.utcnow().year }} Pet Shop. All rights reserved.</p>
+</footer>
+
+<style>
+  .hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+</style>
+
+{% endblock %}

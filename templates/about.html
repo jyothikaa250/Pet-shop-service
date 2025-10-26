@@ -1,0 +1,28 @@
+<!-- templates/about.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="text-center mb-4">About Us</h2>
+  
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=600&q=80" 
+           alt="Happy Pets" class="img-fluid rounded shadow" />
+    </div>
+    <div class="col-md-6">
+      <h4>Welcome to PetShop!</h4>
+      <p>
+        At PetShop, we believe every pet deserves love, care, and the best products & services.
+        Whether you're looking to adopt a new furry friend, book grooming or training, or shop for quality pet products,
+        we're here to help you and your pets thrive.
+      </p>
+      <p>
+        Our team is passionate about animals and dedicated to providing exceptional care and support
+        for both pets and their owners. Join us on this journey of companionship and happiness!
+      </p>
+      <a href="{{ url_for('contact') }}" class="btn btn-primary mt-3">Get in Touch</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

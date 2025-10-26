@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Billing Details</h2>
+  <div class="card p-4 shadow-sm">
+    <p><strong>Booking ID:</strong> {{ billing.booking_id }}</p>
+    <p><strong>Amount:</strong> ₹{{ billing.amount }}</p>
+    <p><strong>Status:</strong>
+      {% if billing.status == "Paid" %}
+        <span class="badge bg-success">Paid</span>
+      {% else %}
+        <span class="badge bg-warning text-dark">Pending</span>
+      {% endif %}
+    </p>
+    <p><strong>Date:</strong> {{ billing.created_at.strftime('%d-%m-%Y %H:%M') }}</p>
+  </div>
+</div>
+{% endblock %}

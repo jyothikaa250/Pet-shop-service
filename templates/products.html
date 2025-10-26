@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Our Products</h2>
+    <p class="mb-5">Check out our pet products and accessories to keep your pets happy and healthy!</p>
+
+    <div class="row g-4">
+      {% for product in products[:6] %}  <!-- Show only first 6 products -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 hover-scale">
+          <img src="{{ product.image_url or 'https://via.placeholder.com/400x250.png?text=' + product.name | replace(' ', '+') }}" class="card-img-top rounded" alt="{{ product.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            {% if product.category %}
+            <p class="card-text">Category: {{ product.category }}</p>
+            {% endif %}
+            <p class="fw-bold">Price: ₹{{ product.price }}</p>
+            <p class="card-text">Stock: {{ product.stock }}</p>
+            <a href="{{ url_for('book_item', item_type='product', item_id=product.id) }}" class="btn btn-success w-100">Buy Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.hover-scale:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+</style>
+
+{% endblock %}

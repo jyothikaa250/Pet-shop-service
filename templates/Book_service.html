@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Book Service{% endblock %}
+{% block content %}
+<h2>Book a Service for {{ pet.name }}</h2>
+<form method="POST" action="">
+  <div class="mb-3">
+    <label for="customer_name" class="form-label">Your Name</label>
+    <input type="text" class="form-control" id="customer_name" name="customer_name" required>
+  </div>
+  <div class="mb-3">
+    <label for="service_id" class="form-label">Select Service</label>
+    <select class="form-select" id="service_id" name="service_id" required>
+      <option value="" disabled selected>Select a service</option>
+      {% for service in services %}
+      <option value="{{ service.id }}">{{ service.name }} - ₹{{ "%.2f"|format(service.price) }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Book Service</button>
+</form>
+{% endblock %}
